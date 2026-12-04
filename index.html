@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+ LEKHA SRI K — NETFLIX-STYLE PORTFOLIO (single file: HTML + CSS + JS)
+
+ HOW TO DEPLOY FOR FREE
+ ----------------------
+ GitHub Pages:
+   1. Create a repo (e.g. "portfolio") and upload this file named index.html
+   2. Repo > Settings > Pages > Source: "Deploy from a branch" > main > / (root) > Save
+   3. Your site goes live at https://<username>.github.io/portfolio/ in ~1 minute
+ Netlify (fastest):
+   1. Go to app.netlify.com/drop
+   2. Drag & drop the folder containing index.html
+   3. Done. Rename the site under Site settings > Change site name
+
+ Look for comments marked  >>> REPLACE  to swap in your own content.
+=====================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lekha Sri K | Java Developer</title>
+<meta name="description" content="Lekha Sri K — Java Developer building efficient, scalable, real-world applications.">
+<meta name="theme-color" content="#141414">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Design tokens ---------- */
+:root{
+  --bg:#141414; --red:#E50914; --white:#fff; --grey:#b3b3b3; --card:#2a2a2a;
+  --head:'Bebas Neue','Impact',sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --pad:4%;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--white);font-family:var(--body);line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- 1. Profile screen ---------- */
+#profiles{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;text-align:center;padding:1rem;transition:opacity .5s,transform .5s}
+#profiles.out{opacity:0;transform:scale(1.1);pointer-events:none}
+#profiles h1{font-family:var(--head);font-size:clamp(2.2rem,6vw,4rem);font-weight:400;letter-spacing:.03em}
+.plist{display:flex;gap:clamp(1rem,3vw,2.5rem);flex-wrap:wrap;justify-content:center}
+.profile{width:clamp(96px,18vw,160px);color:var(--grey);transition:color .2s}
+.profile .av{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-family:var(--head);font-size:clamp(2.5rem,6vw,4.5rem);border:3px solid transparent;transition:border-color .2s,transform .2s}
+.profile:hover,.profile:focus-visible{color:#fff}
+.profile:hover .av,.profile:focus-visible .av{border-color:#fff;transform:scale(1.06)}
+.profile span{display:block;margin-top:.6rem;font-size:1.05rem}
+
+/* ---------- 2. Navbar ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:2rem;padding:1rem var(--pad);background:linear-gradient(#000c,transparent);transition:background .3s}
+nav.solid{background:#000}
+.logo{font-family:var(--head);font-size:2rem;color:var(--red);text-decoration:none;letter-spacing:.04em;line-height:1}
+nav ul{display:flex;gap:1.3rem;list-style:none}
+nav ul a{text-decoration:none;font-size:.9rem;color:#e5e5e5;transition:color .2s}
+nav ul a:hover{color:var(--grey)}
+@media(max-width:640px){nav{gap:1rem;overflow-x:auto}nav ul{gap:.9rem}nav ul a{font-size:.8rem;white-space:nowrap}}
+
+/* ---------- 3. Hero ---------- */
+.hero{position:relative;min-height:90vh;display:flex;align-items:center;padding:6rem var(--pad) 8rem;
+  /* >>> REPLACE: add your own background image: url('hero.jpg') center/cover */
+  background:radial-gradient(circle at 75% 30%,#e5091455,transparent 45%),radial-gradient(circle at 20% 80%,#5b0a1066,transparent 50%),#0d0d0d}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#141414cc 0%,transparent 60%),linear-gradient(transparent 55%,var(--bg))}
+/* >>> REPLACE: for a looping video add <video autoplay muted loop playsinline src="reel.mp4"> inside .hero with position:absolute;inset:0;object-fit:cover */
+.hero-in{position:relative;z-index:2;max-width:640px;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.badge{font-weight:700;font-size:.85rem;letter-spacing:.2em;color:var(--grey)}
+.badge b{color:var(--red)}
+.hero h2{font-family:var(--head);font-weight:400;font-size:clamp(3.5rem,11vw,8rem);line-height:.95;letter-spacing:.02em;margin:.4rem 0 1rem}
+.hero p{font-size:clamp(1rem,2vw,1.3rem);text-shadow:0 2px 8px #000;margin-bottom:1.5rem;max-width:34ch}
+.tagline{color:var(--grey);font-size:.95rem;margin-bottom:1.5rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.6rem;border-radius:4px;font-weight:700;font-size:1.05rem;transition:opacity .2s,transform .2s;text-decoration:none}
+.btn:hover{opacity:.8}.btn:active{transform:scale(.97)}
+.btn.w{background:#fff;color:#000}.btn.g{background:#6d6d6eb3;color:#fff}.btn.r{background:var(--red);color:#fff}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* ---------- 4. Rows ---------- */
+main{position:relative;z-index:3;margin-top:-6rem}
+.row{margin-bottom:1.2rem;position:relative}
+.row h3{font-size:clamp(1.1rem,2vw,1.5rem);font-weight:700;padding:0 var(--pad);margin-bottom:.2rem}
+.rail{position:relative}
+.track{display:flex;gap:.5rem;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
+  padding:2.6rem var(--pad) 8rem;margin:-2.2rem 0 -7.2rem;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.arrow{position:absolute;top:2.6rem;bottom:8rem;width:var(--pad);min-width:40px;z-index:10;background:#141414b3;font-size:2rem;opacity:0;transition:opacity .2s}
+.arrow.l{left:0}.arrow.r{right:0}
+.rail:hover .arrow,.arrow:focus-visible{opacity:1}
+@media(hover:none){.arrow{display:none}}  /* touch devices swipe instead */
+
+/* ---------- 5. Cards + hover preview ---------- */
+.card{position:relative;flex:0 0 auto;width:clamp(200px,24vw,300px);background:var(--card);border-radius:6px;scroll-snap-align:start;text-align:left;
+  transition:transform .3s ease,box-shadow .3s;transform-origin:center;display:block}
+.card .thumb{aspect-ratio:16/9;width:100%;object-fit:cover;border-radius:6px 6px 0 0;background:#222}
+.card .cap{padding:.55rem .75rem;font-weight:600;font-size:.9rem}
+.card .info{max-height:0;overflow:hidden;padding:0 .75rem;color:var(--grey);font-size:.8rem;transition:max-height .3s,padding .3s}
+.card .tags{display:flex;flex-wrap:wrap;gap:.3rem;margin:.3rem 0}
+.card .tags i{font-style:normal;font-size:.7rem;color:#fff;border:1px solid #666;border-radius:3px;padding:0 .35rem}
+.card .go{display:inline-block;margin:.4rem 0 .7rem;background:#fff;color:#000;font-weight:700;font-size:.78rem;padding:.25rem .8rem;border-radius:3px}
+@media(hover:hover){
+  .card:hover,.card:focus-visible{transform:scale(1.18);z-index:20;box-shadow:0 10px 30px #000}
+  .card:hover .info,.card:focus-visible .info{max-height:220px;padding:0 .75rem}
+}
+.bar{height:4px;background:#555;margin:0 .75rem .7rem;border-radius:2px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--red)}
+.card .pct{position:absolute;top:.5rem;right:.5rem;background:#000b;padding:0 .4rem;border-radius:3px;font-size:.72rem}
+
+/* Top 10 skills */
+.skill{flex:0 0 auto;display:flex;align-items:center;scroll-snap-align:start;width:clamp(210px,24vw,290px);position:relative;text-align:left}
+.skill .n{font-family:var(--head);font-size:clamp(8rem,14vw,12rem);line-height:.8;color:var(--bg);-webkit-text-stroke:3px #595959;margin-right:-.6rem;z-index:1}
+.skill .box{background:var(--card);border-radius:6px;padding:1.4rem .9rem;flex:1;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .3s}
+.skill:hover .box{transform:scale(1.06)}
+.skill .box small{color:var(--grey)}
+
+/* Reviews */
+.review{flex:0 0 auto;width:clamp(260px,30vw,360px);background:var(--card);border-radius:6px;padding:1.2rem;scroll-snap-align:start}
+.stars{color:#f5c518;letter-spacing:.15em;margin-bottom:.5rem}
+.review p{font-size:.92rem;margin-bottom:.8rem}
+.review cite{color:var(--grey);font-size:.82rem;font-style:normal}
+
+/* ---------- 6. Modal ---------- */
+#modal{position:fixed;inset:0;z-index:90;background:#000b;display:none;overflow-y:auto;padding:2rem 1rem}
+#modal.open{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.sheet{max-width:860px;margin:0 auto;background:#181818;border-radius:8px;overflow:hidden;position:relative;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.94)}}
+.sheet .x{position:absolute;top:.8rem;right:.8rem;width:38px;height:38px;border-radius:50%;background:#181818;font-size:1.3rem;z-index:3}
+.sheet .cover{aspect-ratio:16/8;width:100%;object-fit:cover;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.sheet .body{padding:0 clamp(1rem,4vw,2.5rem) 2.5rem;margin-top:-3.5rem;position:relative}
+.sheet h2{font-family:var(--head);font-weight:400;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1}
+.meta{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;margin:1rem 0}
+@media(max-width:640px){.meta{grid-template-columns:1fr}}
+.meta h4{color:var(--grey);font-weight:500;font-size:.85rem;margin-top:.8rem}
+.meta .good{color:#46d369;font-weight:700}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.6rem;margin-top:1rem}
+.shots img{border-radius:4px;aspect-ratio:16/9;object-fit:cover;width:100%}
+
+/* ---------- 8. Footer ---------- */
+footer{padding:4rem var(--pad) 3rem;border-top:1px solid #333;margin-top:3rem;color:var(--grey);font-size:.9rem}
+.cta{text-align:center;margin-bottom:3rem}
+.cta h2{font-family:var(--head);font-weight:400;color:#fff;font-size:clamp(2.2rem,6vw,4.2rem);margin-bottom:1rem}
+.flinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;max-width:900px;margin:0 auto 2rem}
+.flinks a{text-decoration:underline}
+.flinks a:hover{color:#fff}
+.copy{text-align:center}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. PROFILE SCREEN ============ -->
+<section id="profiles" aria-label="Choose a viewer profile">
+  <h1>Who's watching?</h1>
+  <div class="plist">
+    <button class="profile" data-who="recruiter"><div class="av" style="background:#e50914">R</div><span>Recruiter</span></button>
+    <button class="profile" data-who="client"><div class="av" style="background:#0a7ae5">C</div><span>Client</span></button>
+    <button class="profile" data-who="collab"><div class="av" style="background:#f5a30a">C</div><span>Collaborator</span></button>
+  </div>
+</section>
+
+<!-- ============ 2. NAVBAR ============ -->
+<nav id="nav">
+  <a class="logo" href="#home" aria-label="Lekha Sri K — home">LEKHA SRI K</a>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ============ 3. HERO ============ -->
+<header class="hero" id="home">
+  <div class="hero-in">
+    <div class="badge"><b>J</b> JAVA DEVELOPER</div>
+    <h2>Lekha Sri K</h2>
+    <p id="pitch"></p>
+    <div class="tagline">Passionate Java Developer | Problem Solver | Building Efficient, Scalable &amp; Real-World Applications.</div>
+    <div class="btns">
+      <button class="btn w" id="play">▶ Play Showreel</button>
+      <button class="btn g" id="more">ⓘ More Info</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Rows are generated by JS from the DATA section below -->
+  <section class="row" id="projects"></section>
+  <section class="row" id="continue"></section>
+  <section class="row" id="skills"></section>
+  <section class="row" id="wins"></section>
+  <section class="row" id="experience"></section>
+  <section class="row" id="reviews"></section>
+</main>
+
+<!-- ============ MODAL ============ -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <button class="x" id="mClose" aria-label="Close details">✕</button>
+    <img class="cover" id="mCover" alt="">
+    <div class="body">
+      <h2 id="mTitle"></h2>
+      <div class="meta">
+        <div><p id="mDesc"></p><div class="btns" style="margin-top:1rem" id="mBtns"></div></div>
+        <div><h4>Tech / tools</h4><p id="mTools"></p><h4>Results</h4><p class="good" id="mRes"></p></div>
+      </div>
+      <h4 style="color:var(--grey);font-weight:500">Screenshots</h4>
+      <div class="shots" id="mShots"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 8. FOOTER / CONTACT ============ -->
+<footer id="contact">
+  <div class="cta">
+    <h2>Ready to start a new season? Let's talk.</h2>
+    <div class="btns" style="justify-content:center">
+      <a class="btn r" href="mailto:lekhasrikumaresan@gmail.com">Email me</a>
+      <a class="btn g" href="tel:+919345194565">Call 93451 94565</a>
+    </div>
+  </div>
+  <div class="flinks">
+    <a href="https://www.linkedin.com/in/lekha-sri-kumaresan-5765302a5/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:lekhasrikumaresan@gmail.com">lekhasrikumaresan@gmail.com</a>
+    <a href="tel:+919345194565">+91 93451 94565</a>
+    <!-- >>> REPLACE: add your GitHub / resume links -->
+    <a href="#" target="_blank" rel="noopener">GitHub (add link)</a>
+    <a href="#" target="_blank" rel="noopener">Download resume (add link)</a>
+    <a href="#home">Back to top</a>
+  </div>
+  <p class="copy">© <span id="yr"></span> Lekha Sri K. Built like a streaming service, powered by Java.</p>
+</footer>
+
+<script>
+/* =====================================================================
+   DATA  — >>> REPLACE everything in this section with your real content.
+   `hue` generates a placeholder image. To use a real image, add
+   img:"images/my-project.jpg" to the item (shots:[...] for screenshots).
+   ===================================================================== */
+const PROJECTS = [
+  {title:"Project One (REPLACE)", hue:350, tags:["Java","Spring Boot","MySQL"], desc:"Placeholder: a REST API backend for an e-commerce app with JWT auth.", tools:"Java 17, Spring Boot, Hibernate, MySQL, Maven", results:"Handles 1,000+ requests/min (placeholder)", link:"#"},
+  {title:"Project Two (REPLACE)", hue:210, tags:["Java","JDBC"], desc:"Placeholder: a library management system with role-based access.", tools:"Java, JDBC, MySQL, Swing", results:"Cut manual work by 60% (placeholder)", link:"#"},
+  {title:"Project Three (REPLACE)", hue:30, tags:["Spring MVC","Thymeleaf"], desc:"Placeholder: an online booking portal with email notifications.", tools:"Spring MVC, Thymeleaf, JPA, PostgreSQL", results:"Booking time down from 5 min to 1 min (placeholder)", link:"#"},
+  {title:"Project Four (REPLACE)", hue:150, tags:["Microservices","Docker"], desc:"Placeholder: a microservices demo with an API gateway and service discovery.", tools:"Spring Cloud, Docker, Eureka, Git", results:"Deployed with zero downtime (placeholder)", link:"#"},
+  {title:"Project Five (REPLACE)", hue:270, tags:["DSA","Java"], desc:"Placeholder: an algorithm visualiser built to master data structures.", tools:"Java, JavaFX, JUnit", results:"90% test coverage (placeholder)", link:"#"},
+  {title:"Project Six (REPLACE)", hue:180, tags:["REST","Testing"], desc:"Placeholder: an expense tracker API with full unit and integration tests.", tools:"Spring Boot, JUnit 5, Mockito, Swagger", results:"All endpoints documented and tested (placeholder)", link:"#"}
+];
+const ONGOING = [  // progress = % complete
+  {title:"In Progress A (REPLACE)", hue:320, progress:70, tags:["Spring Boot"], desc:"Placeholder: ongoing project description.", tools:"Java, Spring Boot", results:"Launching soon", link:"#"},
+  {title:"In Progress B (REPLACE)", hue:100, progress:45, tags:["React","Java"], desc:"Placeholder: full-stack learning project.", tools:"Java, React, REST", results:"Launching soon", link:"#"},
+  {title:"In Progress C (REPLACE)", hue:240, progress:25, tags:["Cloud"], desc:"Placeholder: deploying services to the cloud.", tools:"Docker, AWS", results:"In development", link:"#"},
+  {title:"In Progress D (REPLACE)", hue:60, progress:90, tags:["DSA"], desc:"Placeholder: 200-problem DSA challenge.", tools:"Java, LeetCode", results:"180 / 200 solved", link:"#"}
+];
+const SKILLS = [ // >>> REPLACE with your real top 10
+  ["Java","Core, OOP, Collections"],["Spring Boot","REST APIs"],["Hibernate / JPA","ORM"],["SQL & MySQL","Queries, design"],
+  ["Data Structures","Problem solving"],["Algorithms","Optimisation"],["Git & GitHub","Version control"],["Maven","Build tool"],
+  ["JUnit & Mockito","Testing"],["HTML / CSS / JS","Front-end basics"]
+];
+const WINS = [
+  {title:"Client Win 1 (REPLACE)", hue:0, tags:["Case study"], desc:"Placeholder: the problem, what you built, and the outcome.", tools:"Java, Spring Boot", results:"+40% faster order processing (placeholder)", link:"#"},
+  {title:"Client Win 2 (REPLACE)", hue:200, tags:["Case study"], desc:"Placeholder: how you simplified a slow, manual workflow.", tools:"Java, MySQL", results:"Saved 10 hrs/week (placeholder)", link:"#"},
+  {title:"Client Win 3 (REPLACE)", hue:120, tags:["Case study"], desc:"Placeholder: scaled an app to more users.", tools:"Spring Boot, Docker", results:"3x more users, same cost (placeholder)", link:"#"}
+];
+const BTS = [ // Behind The Scenes: story, tools, process
+  {title:"My Story", hue:340, tags:["About"], desc:"Placeholder: why you chose Java, where you studied, what drives you.", tools:"—", results:"Replace with your story", link:"#"},
+  {title:"My Toolkit", hue:220, tags:["Tools"], desc:"Placeholder: IntelliJ IDEA, VS Code, Postman, MySQL Workbench, Git.", tools:"IntelliJ, Postman, Git", results:"—", link:"#"},
+  {title:"My Process", hue:40, tags:["Process"], desc:"Placeholder: understand, design, build, test, ship, improve.", tools:"Agile, TDD", results:"—", link:"#"},
+  {title:"Education & Experience", hue:160, tags:["Timeline"], desc:"Placeholder: degree, internships, certifications, job roles with dates.", tools:"—", results:"Replace with your timeline", link:"#"}
+];
+const REVIEWS = [ // >>> REPLACE with real testimonials (or delete)
+  {stars:5,text:"Placeholder review: Lekha writes clean, reliable Java and communicates clearly.",by:"Name, Role (REPLACE)"},
+  {stars:5,text:"Placeholder review: Solved a tricky bug that had blocked us for days.",by:"Name, Role (REPLACE)"},
+  {stars:4,text:"Placeholder review: Fast learner, great team player and always on time.",by:"Name, Role (REPLACE)"}
+];
+// Hero text changes per visitor profile
+const PITCH = {
+  recruiter:"Hire a Java developer who ships clean, tested code. Explore projects, skills and experience below.",
+  client:"Need a dependable backend built right? I turn real business problems into scalable Java applications.",
+  collab:"Let's build something together. I love pair programming, code reviews and learning new stacks."
+};
+
+/* =====================================================================
+   CODE — no need to edit below unless you want to change behaviour
+   ===================================================================== */
+const $ = (s,el=document)=>el.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Placeholder image generator (SVG data-URI). Swap with real images via item.img
+function ph(item,w=640,h=360){
+  if(item.img) return item.img;
+  const h1=item.hue, t=esc(item.title.slice(0,24));
+  const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='hsl(${h1},70%,38%)'/><stop offset='1' stop-color='hsl(${(h1+50)%360},60%,12%)'/></linearGradient></defs><rect width='100%' height='100%' fill='url(#g)'/><text x='50%' y='52%' fill='white' fill-opacity='.85' font-family='Impact,sans-serif' font-size='${w/11}' text-anchor='middle'>${t}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+
+// ---- Build rows ----
+function row(id,title,html){
+  const el=$('#'+id);
+  el.innerHTML=`<h3>${title}</h3><div class="rail">
+    <button class="arrow l" aria-label="Scroll ${esc(title)} left">‹</button>
+    <div class="track" role="list">${html}</div>
+    <button class="arrow r" aria-label="Scroll ${esc(title)} right">›</button></div>`;
+  const track=$('.track',el);
+  $('.arrow.l',el).onclick=()=>track.scrollBy({left:-track.clientWidth*.8,behavior:'smooth'});
+  $('.arrow.r',el).onclick=()=>track.scrollBy({left:track.clientWidth*.8,behavior:'smooth'});
+}
+const DB={}; // lookup for modal
+function card(list,key,i,progress){
+  const it=list[i], id=key+i; DB[id]=it;
+  return `<button class="card" role="listitem" data-id="${id}" aria-label="${esc(it.title)} — open details">
+    <img class="thumb" loading="lazy" src="${ph(it)}" alt="Preview of ${esc(it.title)}">
+    ${progress?`<span class="pct">${it.progress}%</span>`:''}
+    <div class="cap">${esc(it.title)}</div>
+    ${progress?`<div class="bar" role="progressbar" aria-valuenow="${it.progress}" aria-valuemin="0" aria-valuemax="100"><b style="width:${it.progress}%"></b></div>`:''}
+    <div class="info"><div class="tags">${it.tags.map(t=>`<i>${esc(t)}</i>`).join('')}</div>${esc(it.desc)}<br><span class="go">View Project</span></div>
+  </button>`;
+}
+row('projects','Trending Now',PROJECTS.map((_,i)=>card(PROJECTS,'p',i)).join(''));
+row('continue','Continue Watching',ONGOING.map((_,i)=>card(ONGOING,'o',i,true)).join(''));
+row('skills','Top 10 Skills',SKILLS.map((s,i)=>`<div class="skill" role="listitem"><span class="n" aria-hidden="true">${i+1}</span><div class="box"><strong>${esc(s[0])}</strong><small>${esc(s[1])}</small></div></div>`).join(''));
+row('wins','Client Wins',WINS.map((_,i)=>card(WINS,'w',i)).join(''));
+row('experience','Behind The Scenes',BTS.map((_,i)=>card(BTS,'b',i)).join(''));
+row('reviews',"Critics' Reviews",REVIEWS.map(r=>`<figure class="review" role="listitem"><div class="stars" role="img" aria-label="${r.stars} out of 5 stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p>“${esc(r.text)}”</p><cite>— ${esc(r.by)}</cite></figure>`).join(''));
+
+// ---- Mouse drag-to-scroll on desktop (touch uses native swipe) ----
+document.querySelectorAll('.track').forEach(t=>{
+  let down=false,sx=0,sl=0,moved=false;
+  t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=t.scrollLeft});
+  window.addEventListener('pointerup',()=>down=false);
+  t.addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-sx;if(Math.abs(d)>5)moved=true;t.scrollLeft=sl-d});
+  t.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+});
+
+// ---- Modal ----
+const modal=$('#modal'); let lastFocus=null;
+function openModal(it){
+  lastFocus=document.activeElement;
+  $('#mCover').src=ph(it,1280,640); $('#mCover').alt='Cover image for '+it.title;
+  $('#mTitle').textContent=it.title; $('#mDesc').textContent=it.desc;
+  $('#mTools').textContent=it.tools; $('#mRes').textContent=it.results;
+  $('#mBtns').innerHTML=`<a class="btn w" href="${esc(it.link||'#')}" target="_blank" rel="noopener">▶ View Project</a>`; /* >>> REPLACE links */
+  const shots=it.shots||[1,2,3].map(n=>({...it,hue:it.hue+n*25,title:'Screenshot '+n}));
+  $('#mShots').innerHTML=shots.map(s=>`<img loading="lazy" src="${ph(typeof s==='string'?{img:s}:s,480,270)}" alt="${esc(it.title)} screenshot">`).join('');
+  modal.classList.add('open'); document.body.style.overflow='hidden'; $('#mClose').focus();
+}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
+document.addEventListener('click',e=>{const c=e.target.closest('.card'); if(c) openModal(DB[c.dataset.id]);});
+$('#mClose').onclick=closeModal;
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{
+  if(!modal.classList.contains('open'))return;
+  if(e.key==='Escape')closeModal();
+  if(e.key==='Tab'){ // keep focus inside modal
+    const f=[...modal.querySelectorAll('button,a[href]')]; const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+});
+
+// ---- Hero buttons ----
+$('#play').onclick=()=>openModal({title:"Showreel (REPLACE)",hue:355,desc:"Placeholder: embed or link your demo video / best work walkthrough here.",tools:"Java, Spring Boot",results:"Replace with your highlights",link:"#",tags:[]});
+$('#more').onclick=()=>$('#experience').scrollIntoView();
+
+// ---- Profile select ----
+document.querySelectorAll('.profile').forEach(b=>b.onclick=()=>{
+  $('#pitch').textContent=PITCH[b.dataset.who];
+  $('#profiles').classList.add('out');
+  setTimeout(()=>{$('#profiles').style.display='none'},500);
+  document.body.style.overflow='';
+});
+$('#pitch').textContent=PITCH.recruiter; document.body.style.overflow='hidden';
+$('.profile').focus();
+
+// ---- Navbar solid on scroll ----
+const nav=$('#nav'); const onScroll=()=>nav.classList.toggle('solid',scrollY>60);
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+$('#yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
